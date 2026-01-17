@@ -1,0 +1,115 @@
+# ============================================
+# Environment & Secrets
+# ============================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+htmlcov/
+.coverage
+coverage.xml
+
+# ============================================
+# Node / Bun
+# ============================================
+node_modules/
+.bun/
+bun.lockb
+*.tsbuildinfo
+
+# ============================================
+# Frontend Build
+# ============================================
+frontend/dist/
+frontend/.vite/
+
+# ============================================
+# Data & Models
+# ============================================
+data/raw/
+data/processed/
+data/*.dcm
+data/*.nii
+data/*.nii.gz
+*.dicom
+*.nifti
+
+# Model weights (too large for git)
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.onnx
+models/
+
+# ============================================
+# Database
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# Logs & Temp
+# ============================================
+logs/
+*.log
+tmp/
+temp/
+.temp/
+
+# ============================================
+# IDE & Editor
+# ============================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# ML Experiment Tracking
+# ============================================
+mlruns/
+wandb/
+outputs/
+checkpoints/
+
+# ============================================
+# Docker
+# ============================================
+docker-compose.override.yml
+
+# ============================================
+# OS
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db

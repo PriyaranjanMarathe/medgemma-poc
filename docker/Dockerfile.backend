@@ -1,0 +1,27 @@
+FROM python:3.11-slim AS base
+
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+WORKDIR /app
+
+# Install dependencies
+FROM base AS deps
+COPY backend/pyproject.toml backend/uv.lock* ./
+RUN uv sync --frozen --no-dev
+
+# Development
+FROM base AS dev
+COPY --from=deps /app/.venv ./.venv
+COPY backend/ .
+ENV PATH="/app/.venv/bin:$PATH"
+EXPOSE 8000
+CMD ["uv", "run", "fastapi", "dev", "src/main.py", "--host", "0.0.0.0", "--port", "8000"]
+
+# Production
+FROM base AS production
+COPY --from=deps /app/.venv ./.venv
+COPY backend/ .
+ENV PATH="/app/.venv/bin:$PATH"
+EXPOSE 8000
+CMD ["uv", "run", "fastapi", "run", "src/main.py", "--host", "0.0.0.0", "--port", "8000"]

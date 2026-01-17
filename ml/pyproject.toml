@@ -1,0 +1,73 @@
+[project]
+name = "medgemma-ml"
+version = "0.1.0"
+description = "ML components for MedGemma POC"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Core ML
+    "torch>=2.4.0",
+    "transformers>=4.50.0",
+    "accelerate>=0.33.0",
+    
+    # Image processing
+    "pillow>=10.0.0",
+    "pydicom>=2.4.0",
+    "nibabel>=5.2.0",
+    "SimpleITK>=2.3.0",
+    
+    # Data
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    
+    # Evaluation
+    "evaluate>=0.4.0",
+    "rouge-score>=0.1.2",
+    
+    # Utilities
+    "tqdm>=4.66.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+# Quantization (CUDA only)
+quantization = [
+    "bitsandbytes>=0.43.3",
+]
+
+# Full training support
+training = [
+    "peft>=0.13.0",
+    "datasets>=3.0.0",
+    "wandb>=0.18.0",
+]
+
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.7.0",
+    "mypy>=1.11.0",
+    "jupyter>=1.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "C4", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: marks tests as requiring GPU (deselect with '-m \"not gpu\"')",
+    "slow: marks tests as slow running",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["inference", "preprocessing", "evaluation"]

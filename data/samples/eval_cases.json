@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sample_001",
+    "image_paths": ["data/samples/chest_xray_sample.jpg"],
+    "prompt": "Describe the findings in this chest X-ray.",
+    "expected": null,
+    "category": "chest_xray"
+  },
+  {
+    "id": "sample_002",
+    "image_paths": ["data/samples/normal_chest_xray.jpg"],
+    "prompt": "Is this chest X-ray normal or abnormal? Explain your reasoning.",
+    "expected": null,
+    "category": "chest_xray"
+  },
+  {
+    "id": "sample_003",
+    "image_paths": ["data/samples/chest_xray_sample.jpg"],
+    "prompt": "What is the most likely diagnosis based on this image?",
+    "expected": null,
+    "category": "diagnosis"
+  }
+]

@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    volumes:
+      - ../frontend/src:/app/src:ro
+    command: bun dev --host
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+      - DATABASE_URL=sqlite+aiosqlite:///./data/medgemma.db
+    volumes:
+      - ../backend/src:/app/src:ro
+      - ../backend/data:/app/data
+    command: uv run fastapi dev src/main.py --host 0.0.0.0 --port 8000
+
+  # ML service with GPU support (optional)
+  # Uncomment and configure for GPU inference
+  # ml:
+  #   build:
+  #     context: ..
+  #     dockerfile: docker/Dockerfile.ml
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   environment:
+  #     - HF_TOKEN=${HF_TOKEN}
+  #   volumes:
+  #     - ../ml:/app:ro
+  #     - ~/.cache/huggingface:/root/.cache/huggingface
+
+volumes:
+  backend-data:
